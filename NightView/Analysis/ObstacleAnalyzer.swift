@@ -87,7 +87,7 @@ final class ObstacleAnalyzer {
 			warning = .lowConfidence
 		} else if !isReliable {
 			warning = .lowConfidence
-		} else if let nearest = overallNearest, nearest < Defaults.urgentDistanceMeters {
+		} else if let nearest = overallNearest, nearest < Defaults.urgentDistanceMeters, snapshot.depthIsMetric {
 			warning = .tooClose
 		} else {
 			warning = nil
@@ -105,7 +105,8 @@ final class ObstacleAnalyzer {
 			predictedHazards: [],
 			lidarDegraded: false,
 			verticalState: nil,
-			acousticHazard: nil
+			acousticHazard: nil,
+			isMetricDepth: true
 		)
 	}
 
@@ -125,6 +126,6 @@ final class ObstacleAnalyzer {
 	}
 
 	private static func invalid(timestamp: TimeInterval) -> SceneModel {
-		SceneModel(timestamp: timestamp, overallNearestMeters: nil, centerNearestMeters: nil, zones: ZoneID.allCases.map { ZoneDistance(zone: $0, nearestMeters: nil, confidence: 0, traversability: .unknown) }, suggestedDirection: nil, walkableConfidence: 0, isReliable: false, warning: .invalidDepth, predictedHazards: [], lidarDegraded: false, verticalState: nil, acousticHazard: nil)
+		SceneModel(timestamp: timestamp, overallNearestMeters: nil, centerNearestMeters: nil, zones: ZoneID.allCases.map { ZoneDistance(zone: $0, nearestMeters: nil, confidence: 0, traversability: .unknown) }, suggestedDirection: nil, walkableConfidence: 0, isReliable: false, warning: .invalidDepth, predictedHazards: [], lidarDegraded: false, verticalState: nil, acousticHazard: nil, isMetricDepth: true)
 	}
 }

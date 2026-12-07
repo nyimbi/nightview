@@ -11,4 +11,5 @@ struct FrameSnapshot {
 	let imageResolution: CGSize
 	let depthResolution: CGSize
 	let smoothed: Bool
+	let depthIsMetric: Bool
 }

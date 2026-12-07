@@ -63,7 +63,8 @@ final class ARSessionManager: NSObject, ARSessionDelegate {
 			cameraTransform: frame.camera.transform,
 			imageResolution: frame.camera.imageResolution,
 			depthResolution: CGSize(width: CVPixelBufferGetWidth(depthData.depthMap), height: CVPixelBufferGetHeight(depthData.depthMap)),
-			smoothed: frame.smoothedSceneDepth != nil
+			smoothed: frame.smoothedSceneDepth != nil,
+			depthIsMetric: true
 		)
 		onFrame?(snapshot)
 	}

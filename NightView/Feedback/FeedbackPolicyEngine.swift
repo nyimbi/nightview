@@ -92,7 +92,8 @@ final class FeedbackPolicyEngine {
 
 		if let nearest = scene.overallNearestMeters, nearest < Defaults.alertDistanceMeters {
 			let zone = scene.zones.min(by: { ($0.nearestMeters ?? 99) < ($1.nearestMeters ?? 99) })?.zone ?? .center
-			let message = "\(zone.rawValue.capitalized) \(String(format: "%.1f", nearest)) meters."
+			let proximity = !scene.isMetricDepth ? (nearest < Defaults.urgentDistanceMeters ? "very near" : "near") : String(format: "%.1f meters", nearest)
+			let message = scene.isMetricDepth ? "\(zone.rawValue.capitalized) \(proximity)." : "Object \(proximity) \(zone.rawValue)."
 			if now - lastSpokenAt >= Defaults.speechCooldownSeconds || lastSpokenMessage != message {
 				lastSpokenAt = now
 				lastSpokenMessage = message
@@ -115,7 +116,11 @@ final class FeedbackPolicyEngine {
 		}
 		let parts = scene.zones.map { zone -> String in
 			if let meters = zone.nearestMeters {
-				return "\(zone.zone.rawValue.capitalized) \(String(format: "%.1f", meters)) meters"
+				if scene.isMetricDepth {
+					return "\(zone.zone.rawValue.capitalized) \(String(format: "%.1f", meters)) meters"
+				}
+				let label = meters < Defaults.urgentDistanceMeters ? "very near" : (meters < Defaults.alertDistanceMeters ? "near" : "far")
+				return "\(zone.zone.rawValue.capitalized) \(label)"
 			}
 			return "\(zone.zone.rawValue.capitalized) clear"
 		}

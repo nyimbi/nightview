@@ -77,3 +77,21 @@ Remaining blocker (environment/user action): on-device LiDAR runtime validation 
 - No LiDAR iPhone Pro available for on-device LiDAR/ARKit/TrueDepth/PHASE validation.
 - Paired `Nyimbi’s iPhone` (XS Max, no LiDAR) install blocked: Developer Mode disabled.
 - Watch/UWB/NFC/BLE anchor validation requires corresponding hardware/entitlements.
+
+## Camera-only fallback (M1b) verification (2026-12-07)
+
+### Added
+- `docs/camera-only-fallback-spec.md` (spec + critique/pushback)
+- `NightView/Capture/DepthProvider/{DepthProvider,LiDARDepthProvider,MDEDepthProvider}.swift`
+- `SceneModel.isMetricDepth` + `FrameSnapshot.depthIsMetric` + relative-language feedback when non-metric.
+- RootView non-LiDAR ambient-light warning; AppState depth source kind.
+
+### Tests
+- Added: `FeedbackRelativeModeTests` (non-metric relative language, no absolute meters).
+- `xcodebuild ... build CODE_SIGNING_ALLOWED=NO` => **BUILD SUCCEEDED**
+- `xcodebuild ... test ...` => **TEST SUCCEEDED** (18 tests, 0 failures)
+
+### Pushback / limits
+- Accepted: total darkness impossible for passive RGB; no metric/"clear path" claims for unscaled MDE; RANSAC/drop-off metric assertions disabled for MDE; ANE-only preference when model present.
+- Implemented pragmatically: DepthProvider abstraction + CoreML MDE loader (safe when model absent), relative-zone feedback, capability gating/UI warning.
+- Not claimed: real MDE quality/perf on non-LiDAR hardware (no model bundled, no non-LiDAR device test); no 2D semantic traversability model bundled; no on-device thermal validation.

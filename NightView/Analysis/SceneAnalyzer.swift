@@ -46,7 +46,8 @@ final class SceneAnalyzer {
 			predictedHazards: hazardLabels,
 			lidarDegraded: lidarDegraded,
 			verticalState: vertical?.label,
-			acousticHazard: acoustic?.label
+			acousticHazard: acoustic?.label,
+			isMetricDepth: snapshot.depthIsMetric
 		)
 		return (model, hazards)
 	}

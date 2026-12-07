@@ -25,6 +25,15 @@ struct RootView: View {
 		.onChange(of: appState.selectedRoute) { _, newValue in
 			appState.settings.mode = newValue.rawValue
 		}
+		.overlay(alignment: .top) {
+			if !appState.lidarSupported {
+				Text("Camera-only fallback: requires ambient light; no total-darkness metric depth.")
+					.font(.caption)
+					.padding(8)
+					.background(.yellow.opacity(0.2))
+					.accessibilityLabel("Camera only fallback. Requires ambient light. No total darkness metric depth.")
+			}
+		}
 		.alert("Safety Notice", isPresented: $appState.showsSafetyDisclaimer) {
 			Button("I Understand", role: .cancel) {}
 		} message: {

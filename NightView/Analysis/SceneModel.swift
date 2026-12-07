@@ -49,4 +49,5 @@ struct SceneModel: Codable {
 	let lidarDegraded: Bool
 	let verticalState: String?
 	let acousticHazard: String?
+	let isMetricDepth: Bool
 }

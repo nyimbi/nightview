@@ -34,6 +34,7 @@ final class AppState {
 	var lidarSupported = false
 	var showsSafetyDisclaimer = true
 	var nearFieldDistanceMeters: Float?
+	var depthSourceKind: DepthSourceKind { lidarSupported ? .lidar : .monocular }
 
 	init(settings: UserSettings = UserSettings()) {
 		self.settings = settings
