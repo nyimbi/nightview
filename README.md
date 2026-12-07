@@ -14,6 +14,16 @@ A dark room is a different problem depending on who you are.
 
 NightView is a prototype for that idea: a small iPhone app that makes spatial awareness available when light is low, absent, or inaccessible.
 
+## Screenshots
+
+| Awareness | Visual | Places |
+|---|---|---|
+| ![Awareness](docs/screenshots/01-awareness-after.png) | ![Visual](docs/screenshots/02-visual-after.png) | ![Places](docs/screenshots/03-places-after.png) |
+
+| Outdoor | Settings |
+|---|---|
+| ![Outdoor](docs/screenshots/04-outdoor-after.png) | ![Settings](docs/screenshots/05-settings-after.png) |
+
 ## What you can do with it
 
 - **Scan a dark room without a flashlight.** Hold the phone forward and get a live depth view of the space in front of you.

@@ -5,51 +5,63 @@ struct SettingsView: View {
 
 	var body: some View {
 		@Bindable var settings = appState.settings
-		Form {
-			Section("Feedback") {
-				Toggle("Speech", isOn: $settings.speechEnabled)
-				Toggle("Haptics", isOn: $settings.hapticsEnabled)
-				Toggle("Tones", isOn: $settings.tonesEnabled)
-			}
-			Section("Thresholds") {
-				Slider(value: $settings.alertDistanceMeters, in: 0.5...3.0, step: 0.1) {
-					Text("Alert distance")
-				}
-				Text(String(format: "Alert: %.1f m", settings.alertDistanceMeters))
-				Slider(value: $settings.urgentDistanceMeters, in: 0.3...1.5, step: 0.1) {
-					Text("Urgent distance")
-				}
-				Text(String(format: "Urgent: %.1f m", settings.urgentDistanceMeters))
-			}
-			Section("Display") {
-				Picker("Depth style", selection: $settings.depthStyle) {
-					ForEach(DepthStyle.allCases, id: \.self) { style in
-						Text(style.rawValue.capitalized).tag(style)
+		NavigationStack {
+			ZStack {
+				NV.bg.ignoresSafeArea()
+				Form {
+					Section { 
+						Toggle("Speech", isOn: $settings.speechEnabled)
+						Toggle("Haptics", isOn: $settings.hapticsEnabled)
+						Toggle("Tones", isOn: $settings.tonesEnabled)
+					} header: { Text("Feedback") } footer: { Text("Non-visual cues for awareness mode.") }
+
+					Section {
+						VStack(alignment: .leading) {
+							Text("Alert distance: \(String(format: "%.1f m", settings.alertDistanceMeters))").foregroundStyle(NV.text)
+							Slider(value: $settings.alertDistanceMeters, in: 0.5...3.0, step: 0.1)
+						}
+						VStack(alignment: .leading) {
+							Text("Urgent distance: \(String(format: "%.1f m", settings.urgentDistanceMeters))").foregroundStyle(NV.text)
+							Slider(value: $settings.urgentDistanceMeters, in: 0.3...1.5, step: 0.1)
+						}
+					} header: { Text("Thresholds") }
+
+					Section("Display") {
+						Picker("Depth style", selection: $settings.depthStyle) {
+							ForEach(DepthStyle.allCases, id: \.self) { style in
+								Text(style.rawValue.capitalized).tag(style)
+							}
+						}
+						Toggle("Show confidence", isOn: $settings.showConfidence)
 					}
+
+					Section {
+						Picker("Backend", selection: $settings.computeBackend) {
+							ForEach(ComputeBackend.allCases, id: \.self) { backend in
+								Text(backend.rawValue.capitalized).tag(backend)
+							}
+						}
+					} header: { Text("Compute") } footer: { Text("Metal is used when available; Accelerate is the safe fallback.") }
+
+					Section {
+						Toggle("Acoustic hazard detection", isOn: $settings.acousticsEnabled)
+						Toggle("Barometer/vertical motion", isOn: $settings.barometerEnabled)
+						Toggle("Watch/headphone motion", isOn: $settings.watchEnabled)
+						Toggle("TrueDepth near-field", isOn: $settings.trueDepthEnabled)
+						Toggle("NFC/UWB/BLE anchors", isOn: $settings.anchorsEnabled)
+					} header: { Text("Extensions") } footer: { Text("Experimental and hardware-dependent. They fail safe when unavailable.") }
+
+					Section {
+						Label("NightView is advisory only. It may miss stairs, drop-offs, glass, mirrors, thin objects, curbs, and vehicles.", systemImage: "exclamationmark.triangle.fill")
+							.font(.footnote)
+							.foregroundStyle(NV.warn)
+					} header: { Text("Safety") }
 				}
-				Toggle("Show confidence", isOn: $settings.showConfidence)
+				.scrollContentBackground(.hidden)
 			}
-			Section("Compute") {
-				Picker("Backend", selection: $settings.computeBackend) {
-					ForEach(ComputeBackend.allCases, id: \.self) { backend in
-						Text(backend.rawValue.capitalized).tag(backend)
-					}
-				}
-			}
-			Section("Extensions") {
-				Toggle("Acoustic hazard detection", isOn: $settings.acousticsEnabled)
-				Toggle("Barometer/vertical motion", isOn: $settings.barometerEnabled)
-				Toggle("Watch/headphone motion", isOn: $settings.watchEnabled)
-				Toggle("TrueDepth near-field", isOn: $settings.trueDepthEnabled)
-				Toggle("NFC/UWB/BLE anchors", isOn: $settings.anchorsEnabled)
-				Text("Extensions are experimental and hardware-dependent. They fail safe when unavailable.")
-					.font(.footnote)
-			}
-			Section("Safety") {
-				Text("NightView is advisory only. It may miss hazards including stairs, drop-offs, glass, mirrors, thin objects, curbs, and vehicles. Do not use it as a replacement for a white cane, guide dog, orientation and mobility training, or your own judgment.")
-					.font(.footnote)
-			}
+			.navigationTitle("Settings")
+			.toolbarColorScheme(.dark, for: .navigationBar)
 		}
-		.navigationTitle("Settings")
+		.tint(NV.accent)
 	}
 }

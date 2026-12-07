@@ -9,21 +9,23 @@ struct WalkableOverlayView: View {
 				if let scene {
 					VStack {
 						Spacer()
-						HStack(spacing: 8) {
+						HStack(spacing: 10) {
 							ForEach(scene.zones, id: \.zone) { zone in
-								Rectangle()
-									.fill(color(for: zone.traversability).opacity(0.35))
+								RoundedRectangle(cornerRadius: 10, style: .continuous)
+									.fill(color(for: zone.traversability).opacity(0.28))
 									.frame(width: geo.size.width / 4, height: geo.size.height / 5)
-									.overlay(Text(zone.zone.rawValue.capitalized).font(.caption).foregroundStyle(.white))
+									.overlay(
+										RoundedRectangle(cornerRadius: 10).stroke(color(for: zone.traversability).opacity(0.7), lineWidth: 1)
+									)
+									.overlay(Text(zone.zone.rawValue.uppercased()).font(.caption2.weight(.bold)).foregroundStyle(.white))
 							}
 						}
 						if let direction = scene.suggestedDirection {
-							Text("Path: \(direction.label)")
-								.font(.headline)
-								.padding(8)
-								.background(.black.opacity(0.6))
+							Label("Path \(direction.label)", systemImage: "arrow.up")
+								.font(.subheadline.weight(.semibold))
+								.padding(.horizontal, 14).padding(.vertical, 10)
+								.background(.black.opacity(0.6), in: Capsule())
 								.foregroundStyle(.white)
-								.clipShape(RoundedRectangle(cornerRadius: 8))
 						}
 						Spacer().frame(height: 40)
 					}
@@ -35,9 +37,9 @@ struct WalkableOverlayView: View {
 
 	private func color(for traversability: Traversability) -> Color {
 		switch traversability {
-		case .walkable: return .green
-		case .blocked: return .red
-		case .uncertain: return .orange
+		case .walkable: return NV.accent
+		case .blocked: return NV.danger
+		case .uncertain: return NV.warn
 		case .unknown: return .gray
 		}
 	}

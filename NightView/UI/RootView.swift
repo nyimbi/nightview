@@ -6,10 +6,10 @@ struct RootView: View {
 	var body: some View {
 		@Bindable var appState = appState
 		TabView(selection: $appState.selectedRoute) {
-			AwarenessModeView()
+			NavigationStack { AwarenessModeView() }
 				.tabItem { Label("Awareness", systemImage: "dot.radiowaves.left.and.right") }
 				.tag(AppRoute.awareness)
-			VisualModeView()
+			NavigationStack { VisualModeView() }
 				.tabItem { Label("Visual", systemImage: "eye") }
 				.tag(AppRoute.visual)
 			PlacesView()
@@ -22,6 +22,8 @@ struct RootView: View {
 				.tabItem { Label("Settings", systemImage: "gear") }
 				.tag(AppRoute.settings)
 		}
+		.tint(NV.accent)
+		.preferredColorScheme(.dark)
 		.onChange(of: appState.selectedRoute) { _, newValue in
 			appState.settings.mode = newValue.rawValue
 		}
@@ -30,7 +32,9 @@ struct RootView: View {
 				Text("Camera-only fallback: requires ambient light; no total-darkness metric depth.")
 					.font(.caption)
 					.padding(8)
-					.background(.yellow.opacity(0.2))
+					.frame(maxWidth: .infinity)
+					.background(NV.warn.opacity(0.2))
+					.foregroundStyle(NV.warn)
 					.accessibilityLabel("Camera only fallback. Requires ambient light. No total darkness metric depth.")
 			}
 		}
