@@ -6,3 +6,7 @@
 xcuserdata/
 .swiftpm/
 .build/
+
+models/
+*.mlmodelc/
+*.mlpackage/

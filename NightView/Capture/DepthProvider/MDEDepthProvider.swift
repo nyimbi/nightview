@@ -10,9 +10,9 @@ final class MDEDepthProvider: DepthProvider {
 	private var lastInferenceAt: TimeInterval = 0
 	private let minInterval: TimeInterval = 0.1 // <=10 FPS
 
-	init(modelName: String = "DepthAnythingV2Small") {
+	init(modelName: String = "DepthAnythingV2SmallF16") {
 		self.modelName = modelName
-		self.vnModel = Self.loadModel(named: modelName)
+		self.vnModel = Self.loadModel(named: modelName) ?? Self.loadModel(named: "DepthAnythingV2Small")
 	}
 
 	func isAvailable() -> Bool { vnModel != nil }

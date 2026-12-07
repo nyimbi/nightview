@@ -27,3 +27,8 @@ Add a camera-only low-light fallback for non-LiDAR iPhones. This is **not** a to
 - Accepted: total darkness is physically impossible for passive RGB; absolute distance claims unsafe for unscaled MDE; RANSAC on MDE point clouds unreliable; negative-obstacle detection disabled for MDE.
 - Applied: strict mode bifurcation, relative-zone feedback, no fake metric output, model-optional safe fallback.
 - Pushback/limit: shipping a full quantized MDE model binary is not done here (licensing/size); pipeline is implemented with CoreML loader + safe fallback and tests. Real MDE quality requires bundling a vetted model and on-device tuning.
+
+## Model (downloaded locally)
+- Downloaded: `apple/coreml-depth-anything-v2-small` (Apache-2.0) `DepthAnythingV2SmallF16.mlpackage` via `hf download`.
+- Compiled locally to `models/compiled/DepthAnythingV2SmallF16.mlmodelc` and copied to `NightView/Resources/Models/` (gitignored; not committed).
+- `MDEDepthProvider` now defaults to `DepthAnythingV2SmallF16` with fallback to `DepthAnythingV2Small`.
