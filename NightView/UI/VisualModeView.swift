@@ -8,63 +8,76 @@ struct VisualModeView: View {
 	var body: some View {
 		ZStack {
 			NV.bg.ignoresSafeArea()
-			VStack(spacing: 0) {
-				ZStack {
-					if let renderedImage {
-						Image(uiImage: renderedImage)
-							.resizable()
-							.scaledToFit()
-							.clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-							.overlay(alignment: .center) {
-								ZStack {
-									Circle().stroke(.white.opacity(0.9), lineWidth: 2).frame(width: 28, height: 28)
-									Circle().fill(NV.accent).frame(width: 5, height: 5)
+			ScrollView(showsIndicators: false) {
+				VStack(alignment: .leading, spacing: 16) {
+					header
+					ZStack {
+						if let renderedImage {
+							Image(uiImage: renderedImage)
+								.resizable()
+								.scaledToFit()
+								.clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+								.overlay(alignment: .center) {
+									ZStack {
+										Circle().stroke(.white.opacity(0.9), lineWidth: 1.5).frame(width: 30, height: 30)
+										Circle().fill(NV.accent).frame(width: 5, height: 5)
+									}
 								}
-							}
-							.overlay { WalkableOverlayView(scene: appState.latestSceneModel) }
-					} else {
-						RoundedRectangle(cornerRadius: 24, style: .continuous)
-							.fill(NV.surface)
-							.overlay {
-								VStack(spacing: 12) {
-									Image(systemName: "eye.circle")
-										.font(.system(size: 52))
-										.foregroundStyle(NV.accent)
-									Text("Visual depth view")
-										.font(.title3.weight(.semibold)).foregroundStyle(NV.text)
-									Text("Start scan to render LiDAR depth without a flashlight.")
-										.font(.subheadline).foregroundStyle(NV.muted).multilineTextAlignment(.center)
+								.overlay { WalkableOverlayView(scene: appState.latestSceneModel) }
+								.overlay(RoundedRectangle(cornerRadius: 28).stroke(Color.white.opacity(0.12)))
+						} else {
+							RoundedRectangle(cornerRadius: 28, style: .continuous)
+								.fill(LinearGradient(colors: [Color.white.opacity(0.08), Color.white.opacity(0.03)], startPoint: .topLeading, endPoint: .bottomTrailing))
+								.frame(height: 360)
+								.overlay {
+									VStack(spacing: 12) {
+										Image(systemName: "eye.circle")
+											.font(.system(size: 56, weight: .light))
+											.foregroundStyle(NV.accent)
+										Text("Depth view").font(.title3.weight(.semibold)).foregroundStyle(NV.text)
+										Text("Start scan to render LiDAR depth without a flashlight.")
+											.font(.subheadline).foregroundStyle(NV.muted).multilineTextAlignment(.center).padding(.horizontal, 24)
+									}
 								}
-								.padding(24)
-							}
-					}
-				}
-				.padding(16)
-
-				VStack(spacing: 14) {
-					HStack {
-						StatusBanner(text: appState.statusMessage)
+								.overlay(RoundedRectangle(cornerRadius: 28).stroke(NV.stroke))
+						}
 					}
 					HStack(spacing: 12) {
 						DistanceBadge(distanceMeters: centerDistance)
 						Spacer()
 						Button(action: measureCenter) {
 							Label("Measure", systemImage: "ruler")
+								.font(.subheadline.weight(.semibold))
 						}
 						.buttonStyle(.bordered).tint(NV.accent)
 					}
+					StatusBanner(text: appState.statusMessage)
 					Button(action: toggleScan) {
 						Label(appState.isScanning ? "Stop Scan" : "Start Scan", systemImage: appState.isScanning ? "stop.fill" : "play.fill")
-							.font(.headline)
+							.font(.headline.weight(.semibold))
 							.frame(maxWidth: .infinity)
-							.padding(.vertical, 14)
+							.padding(.vertical, 16)
+							.background(appState.isScanning ? Color.white.opacity(0.12) : NV.accent, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+							.foregroundStyle(appState.isScanning ? NV.text : .black)
 					}
-					.buttonStyle(.borderedProminent).tint(NV.accent).foregroundStyle(.black)
+					.buttonStyle(.plain)
 				}
 				.padding(20)
-				.background(NV.bg)
 			}
 		}
+		.toolbar(.hidden, for: .navigationBar)
+	}
+
+	private var header: some View {
+		VStack(alignment: .leading, spacing: 6) {
+			Text("VISUAL")
+				.font(.caption.weight(.bold)).tracking(2.4).foregroundStyle(NV.accent)
+			Text("Depth view")
+				.font(.system(size: 36, weight: .bold, design: .rounded)).foregroundStyle(NV.text)
+			Text("See room geometry in low light.")
+				.font(.subheadline).foregroundStyle(NV.muted)
+		}
+		.padding(.top, 8)
 	}
 
 	private func toggleScan() {
