@@ -1,0 +1,39 @@
+import Foundation
+import CoreVideo
+
+final class SceneAnalyzer {
+	private let obstacleAnalyzer = ObstacleAnalyzer()
+	private let walkableEstimator = WalkableSpaceEstimator()
+	private let detector = VisionObjectDetector()
+	private let fusion = DetectionFusion()
+	private let segmentation = SemanticSegmentationService()
+	private let hazardTracker = HazardTracker()
+	private let motionPredictor = MotionPredictor()
+	private var frameIndex = 0
+
+	func analyze(snapshot: FrameSnapshot, rgbPixelBuffer: CVPixelBuffer? = nil) -> (model: SceneModel, hazards: [PredictedHazard]) {
+		let obstacle = obstacleAnalyzer.analyze(snapshot: snapshot)
+		let walkable = walkableEstimator.analyze(snapshot: snapshot)
+		frameIndex += 1
+
+		var hazards: [PredictedHazard] = []
+		if let rgbPixelBuffer, frameIndex % 3 == 0 {
+			let detections = fusion.fuse(detections: detector.detect(pixelBuffer: rgbPixelBuffer), depthMap: snapshot.depthMap)
+			let tracked = hazardTracker.update(detections: detections, timestamp: snapshot.timestamp)
+			hazards = tracked.map { motionPredictor.predict(track: $0) }
+			_ = segmentation.personMask(pixelBuffer: rgbPixelBuffer) // person mask computed for fusion path; overlay integration is UI-layer.
+		}
+
+		let model = SceneModel(
+			timestamp: obstacle.timestamp,
+			overallNearestMeters: obstacle.overallNearestMeters,
+			centerNearestMeters: obstacle.centerNearestMeters,
+			zones: obstacle.zones,
+			suggestedDirection: walkable.suggestedDirection,
+			walkableConfidence: walkable.walkableConfidence,
+			isReliable: obstacle.isReliable,
+			warning: obstacle.warning ?? walkable.warning
+		)
+		return (model, hazards)
+	}
+}

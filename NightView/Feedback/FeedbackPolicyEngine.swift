@@ -1,0 +1,81 @@
+import Foundation
+
+struct FeedbackEvent: Equatable {
+	let priority: Int
+	let message: String
+	let isUrgent: Bool
+	let haptic: HapticKind?
+}
+
+enum HapticKind: Equatable {
+	case near
+	case urgent
+}
+
+final class FeedbackPolicyEngine {
+	private var lastSpokenMessage: String = ""
+	private var lastSpokenAt: TimeInterval = 0
+	private var lastHapticAt: TimeInterval = 0
+	private var lastClearAt: TimeInterval = 0
+
+	func evaluate(scene: SceneModel, now: TimeInterval = Date().timeIntervalSince1970) -> [FeedbackEvent] {
+		var events: [FeedbackEvent] = []
+
+		guard scene.isReliable else {
+			if now - lastSpokenAt > 5 {
+				lastSpokenAt = now
+				lastSpokenMessage = "Depth unclear"
+				events.append(FeedbackEvent(priority: 20, message: "Depth unclear. Move phone slowly.", isUrgent: false, haptic: nil))
+			}
+			return events
+		}
+
+		if let nearest = scene.overallNearestMeters, nearest < Defaults.urgentDistanceMeters {
+			let zone = scene.zones.min(by: { ($0.nearestMeters ?? 99) < ($1.nearestMeters ?? 99) })?.zone.rawValue ?? "center"
+			let message = "Very close, \(zone)."
+			if now - lastSpokenAt >= Defaults.urgentSpeechCooldownSeconds || lastSpokenMessage != message {
+				lastSpokenAt = now
+				lastSpokenMessage = message
+				events.append(FeedbackEvent(priority: 100, message: message, isUrgent: true, haptic: .urgent))
+			} else if now - lastHapticAt >= 1.0 / Defaults.hapticUrgentHz {
+				events.append(FeedbackEvent(priority: 100, message: "", isUrgent: true, haptic: .urgent))
+			}
+			lastHapticAt = now
+			return events
+		}
+
+		if let nearest = scene.overallNearestMeters, nearest < Defaults.alertDistanceMeters {
+			let zone = scene.zones.min(by: { ($0.nearestMeters ?? 99) < ($1.nearestMeters ?? 99) })?.zone ?? .center
+			let message = "\(zone.rawValue.capitalized) \(String(format: "%.1f", nearest)) meters."
+			if now - lastSpokenAt >= Defaults.speechCooldownSeconds || lastSpokenMessage != message {
+				lastSpokenAt = now
+				lastSpokenMessage = message
+				events.append(FeedbackEvent(priority: 70, message: message, isUrgent: false, haptic: .near))
+				lastHapticAt = now
+			}
+			return events
+		}
+
+		if now - lastClearAt > 4 {
+			lastClearAt = now
+		}
+		return events
+	}
+
+	func summary(for scene: SceneModel) -> String {
+		guard scene.isReliable else { return "Depth unclear. Move phone slowly." }
+		if let warning = scene.warning, warning == .noClearPath {
+			return "No clear path ahead."
+		}
+		let parts = scene.zones.map { zone -> String in
+			if let meters = zone.nearestMeters {
+				return "\(zone.zone.rawValue.capitalized) \(String(format: "%.1f", meters)) meters"
+			}
+			return "\(zone.zone.rawValue.capitalized) clear"
+		}
+		if let direction = scene.suggestedDirection {
+			return parts.joined(separator: ". ") + ". Path \(direction.label)."
+		}
+		return parts.joined(separator: ". ") + "."
+	}
+}
