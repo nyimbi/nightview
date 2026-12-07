@@ -2,6 +2,10 @@ import Foundation
 import CoreVideo
 
 final class ObstacleAnalyzer {
+	private let varianceMask = TemporalVarianceMask(maxFrames: 5)
+	private var occludedFrameCount = 0
+	private var dynamicOcclusionFrames = 0
+
 	func analyze(snapshot: FrameSnapshot, minValid: Float = Defaults.minValidDistanceMeters, maxValid: Float = Defaults.maxValidDistanceMeters) -> SceneModel {
 		let width = CVPixelBufferGetWidth(snapshot.depthMap)
 		let height = CVPixelBufferGetHeight(snapshot.depthMap)
@@ -25,8 +29,10 @@ final class ObstacleAnalyzer {
 
 		var zoneDepths: [ZoneID: [Float]] = [.left: [], .center: [], .right: []]
 		var zoneConf: [ZoneID: [Float]] = [.left: [], .center: [], .right: []]
+		var sampledDepths: [Float] = []
 		var total = 0
 		var valid = 0
+		var nearZeroConfidenceZero = 0
 
 		let step = 4
 		for y in stride(from: 0, to: height, by: step) {
@@ -36,13 +42,25 @@ final class ObstacleAnalyzer {
 				total += 1
 				let d = depthRow[x]
 				let c = confRow.map { Int($0[x]) } ?? 2
-				guard d.isFinite, d >= minValid, d <= min(maxValid, Defaults.depthFadeOutMeters), c > 0 else { continue }
+				if d.isFinite, d > 0, d < 0.15, c == 0 { nearZeroConfidenceZero += 1 }
+				guard d.isFinite, d >= minValid, d <= min(maxValid, Defaults.depthFadeOutMeters), c > 0 else {
+					sampledDepths.append(-1)
+					continue
+				}
 				valid += 1
+				sampledDepths.append(d)
 				let zone = Self.zone(forX: x, width: width)
 				zoneDepths[zone, default: []].append(d)
 				zoneConf[zone, default: []].append(Float(c) / 2.0)
 			}
 		}
+
+		let occlusionRatio = total > 0 ? Float(nearZeroConfidenceZero) / Float(total) : 0
+		if occlusionRatio > 0.35 { occludedFrameCount += 1 } else { occludedFrameCount = 0 }
+		if occlusionRatio > 0.20 { dynamicOcclusionFrames += 1 } else { dynamicOcclusionFrames = max(0, dynamicOcclusionFrames - 1) }
+
+		let unstable = varianceMask.updateAndMask(values: sampledDepths)
+		let unstableRatio = unstable.isEmpty ? 0 : Float(unstable.filter { $0 }.count) / Float(unstable.count)
 
 		let overallValidRatio = total > 0 ? Float(valid) / Float(total) : 0
 		let zones = ZoneID.allCases.map { zone -> ZoneDistance in
@@ -63,7 +81,11 @@ final class ObstacleAnalyzer {
 		let centerNearest = zones.first(where: { $0.zone == .center })?.nearestMeters
 		let isReliable = overallValidRatio >= 0.15 && zones.map(\.confidence).max() ?? 0 >= Defaults.confidenceThreshold
 		let warning: SceneWarning?
-		if !isReliable {
+		if occludedFrameCount >= 30 || (dynamicOcclusionFrames >= 5 && occlusionRatio > 0.20) {
+			warning = .cameraOccluded
+		} else if unstableRatio > 0.25 {
+			warning = .lowConfidence
+		} else if !isReliable {
 			warning = .lowConfidence
 		} else if let nearest = overallNearest, nearest < Defaults.urgentDistanceMeters {
 			warning = .tooClose

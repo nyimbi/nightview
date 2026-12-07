@@ -31,3 +31,11 @@ Test suites executed:
 - Glass/drop-off uncertainty behavior
 - Place map create/relocalize/update/delete
 - Outdoor route cues + location uncertainty + hazard cues
+
+## Follow-up verification (after wiring pass)
+
+- Rebuilt after wiring `TemporalVarianceMask` + occlusion/degradation hooks into `ObstacleAnalyzer` and hazard/segmentation fusion into `SceneAnalyzer`/feedback.
+- `xcodebuild ... build CODE_SIGNING_ALLOWED=NO` => **BUILD SUCCEEDED**
+- `xcodebuild ... test CODE_SIGNING_ALLOWED=NO` => **TEST SUCCEEDED** (12 tests, 0 failures)
+
+Remaining blocker (environment/user action): on-device LiDAR runtime validation and XS Max install require physical LiDAR iPhone Pro and Developer Mode enabled on target device.

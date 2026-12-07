@@ -24,6 +24,8 @@ final class SceneAnalyzer {
 			_ = segmentation.personMask(pixelBuffer: rgbPixelBuffer) // person mask computed for fusion path; overlay integration is UI-layer.
 		}
 
+		let hazardLabels = hazards.prefix(2).map { "\($0.label.capitalized) \(String(format: "%.1f", $0.predictedDistanceMeters))m" }
+		let lidarDegraded = (obstacle.warning == .lowConfidence && obstacle.walkableConfidence < 0.2)
 		let model = SceneModel(
 			timestamp: obstacle.timestamp,
 			overallNearestMeters: obstacle.overallNearestMeters,
@@ -32,7 +34,9 @@ final class SceneAnalyzer {
 			suggestedDirection: walkable.suggestedDirection,
 			walkableConfidence: walkable.walkableConfidence,
 			isReliable: obstacle.isReliable,
-			warning: obstacle.warning ?? walkable.warning
+			warning: obstacle.warning ?? walkable.warning,
+			predictedHazards: hazardLabels,
+			lidarDegraded: lidarDegraded
 		)
 		return (model, hazards)
 	}

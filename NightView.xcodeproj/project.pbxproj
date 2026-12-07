@@ -10,6 +10,7 @@
 		00DC30EDC14700538CE0A46E /* UserSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDDD55BFE813EE0E46233C97 /* UserSettings.swift */; };
 		013987450007F392B60F8130 /* SpatialAudioService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6438D3BC4FA53AB1C1501C58 /* SpatialAudioService.swift */; };
 		01C8082ECCE60EDC143B5E8B /* VisualModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16EA658FE718ED39F7D4CD8E /* VisualModeView.swift */; };
+		06550B5A20735BE35433E836 /* TemporalVarianceMask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13329CA5B8313186B1402717 /* TemporalVarianceMask.swift */; };
 		06742329DEC74E521784A808 /* DetectionModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6331AAA2FCBB5797DF2ECA11 /* DetectionModel.swift */; };
 		15AC4E4BDB9CCB976BC76C6D /* PhaseAudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 305E7A46D9A4B91486156F3D /* PhaseAudioEngine.swift */; };
 		163553EB99237EF521FEE09C /* RouteGuidanceEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F58AE1D7EA137972D2AE157E /* RouteGuidanceEngineTests.swift */; };
@@ -91,6 +92,7 @@
 		00F538AD590937C45B80E32A /* SegmentationFusion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegmentationFusion.swift; sourceTree = "<group>"; };
 		06FAE1FD853328207EFDAC35 /* FrameSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameSnapshot.swift; sourceTree = "<group>"; };
 		111EB65886E601B50FEA2E66 /* SpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechService.swift; sourceTree = "<group>"; };
+		13329CA5B8313186B1402717 /* TemporalVarianceMask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemporalVarianceMask.swift; sourceTree = "<group>"; };
 		14DAB21FF8C7EDC375B3529C /* PointCloudBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointCloudBuilder.swift; sourceTree = "<group>"; };
 		16EA658FE718ED39F7D4CD8E /* VisualModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisualModeView.swift; sourceTree = "<group>"; };
 		1A3C4D6251F943668B9B1047 /* PlaceMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceMap.swift; sourceTree = "<group>"; };
@@ -356,6 +358,7 @@
 				A1AD1F3F808D71A198C543D8 /* RANSACPlaneEstimator.swift */,
 				21B7A6B11CED53AC00EDDF20 /* SceneAnalyzer.swift */,
 				5736B1BB39F62FDC25BE97C6 /* SceneModel.swift */,
+				13329CA5B8313186B1402717 /* TemporalVarianceMask.swift */,
 				EA5F54961EFDDFD8F3E5BAB1 /* WalkableSpaceEstimator.swift */,
 			);
 			path = Analysis;
@@ -521,6 +524,7 @@
 				013987450007F392B60F8130 /* SpatialAudioService.swift in Sources */,
 				90B68276DBF3F55782D9068A /* SpeechService.swift in Sources */,
 				33C80BF2B4F8D6541868350F /* StatusBanner.swift in Sources */,
+				06550B5A20735BE35433E836 /* TemporalVarianceMask.swift in Sources */,
 				E975670463F47432538355DE /* ToneService.swift in Sources */,
 				A6327106FD5DB5C2B0BFBEEA /* TopologicalMap.swift in Sources */,
 				00DC30EDC14700538CE0A46E /* UserSettings.swift in Sources */,

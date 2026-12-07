@@ -21,11 +21,30 @@ final class FeedbackPolicyEngine {
 	func evaluate(scene: SceneModel, now: TimeInterval = Date().timeIntervalSince1970) -> [FeedbackEvent] {
 		var events: [FeedbackEvent] = []
 
+		if scene.warning == .cameraOccluded {
+			if now - lastSpokenAt > 5 {
+				lastSpokenAt = now
+				lastSpokenMessage = "Camera occluded"
+				events.append(FeedbackEvent(priority: 90, message: "Camera may be covered.", isUrgent: false, haptic: nil))
+			}
+			return events
+		}
+
 		guard scene.isReliable else {
 			if now - lastSpokenAt > 5 {
 				lastSpokenAt = now
 				lastSpokenMessage = "Depth unclear"
 				events.append(FeedbackEvent(priority: 20, message: "Depth unclear. Move phone slowly.", isUrgent: false, haptic: nil))
+			}
+			return events
+		}
+
+		if let hazard = scene.predictedHazards.first {
+			let message = "\(hazard) approaching."
+			if now - lastSpokenAt >= Defaults.speechCooldownSeconds || lastSpokenMessage != message {
+				lastSpokenAt = now
+				lastSpokenMessage = message
+				events.append(FeedbackEvent(priority: 80, message: message, isUrgent: false, haptic: .near))
 			}
 			return events
 		}
