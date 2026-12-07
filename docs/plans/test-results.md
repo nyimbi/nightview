@@ -39,3 +39,15 @@ Test suites executed:
 - `xcodebuild ... test CODE_SIGNING_ALLOWED=NO` => **TEST SUCCEEDED** (12 tests, 0 failures)
 
 Remaining blocker (environment/user action): on-device LiDAR runtime validation and XS Max install require physical LiDAR iPhone Pro and Developer Mode enabled on target device.
+
+## Follow-up verification (parity/occlusion test pass)
+
+- Added `MetalDepthProcessor.parityCheck()` (Accelerate vs Metal validRatio within 0.05 when Metal available).
+- Added tests: `TemporalVarianceMaskTests`, `FeedbackOcclusionTests`.
+- `xcodebuild ... build CODE_SIGNING_ALLOWED=NO` => **BUILD SUCCEEDED**
+- `xcodebuild ... test CODE_SIGNING_ALLOWED=NO` => **TEST SUCCEEDED** (14 tests, 0 failures)
+
+## Blocker (requires user/device)
+- Manual LiDAR-device matrix remains pending because no LiDAR iPhone Pro is available in this environment.
+- Paired physical device: `Nyimbi’s iPhone` (iPhone XS Max, iPhone11,6, no LiDAR). Install attempt failed: `Developer Mode disabled`.
+- To complete on-device validation: provide/enable a LiDAR iPhone Pro with Developer Mode on, then run install + manual matrix (dark walkability, occlusion, drop-off uncertainty, relocalization, outdoor route/perception, PHASE audio).

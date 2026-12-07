@@ -70,6 +70,7 @@
 		F88A725E1871640178A9909C /* PlaceMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A3C4D6251F943668B9B1047 /* PlaceMap.swift */; };
 		FABC0379EB38993967428CA5 /* DepthSampler.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6D19D47D1105834DBF64662 /* DepthSampler.swift */; };
 		FB6EF8587ED328C6FCFBE971 /* SceneAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21B7A6B11CED53AC00EDDF20 /* SceneAnalyzer.swift */; };
+		FC7FA44ACF609DC57A53B3E3 /* FeedbackOcclusionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 502D84C32F9DBA619169FB7E /* FeedbackOcclusionTests.swift */; };
 		FE970B7BC203A0677FD984EF /* DepthSamplerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56F53D4A6E8BF520177B884B /* DepthSamplerTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -115,6 +116,7 @@
 		43F4136B5DC58BC509C7E7CD /* TopologicalMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopologicalMap.swift; sourceTree = "<group>"; };
 		4588E85A122C0CFE7359A0E8 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		4A7D5401DCF7BDEDBB7370DB /* VisionObjectDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionObjectDetector.swift; sourceTree = "<group>"; };
+		502D84C32F9DBA619169FB7E /* FeedbackOcclusionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackOcclusionTests.swift; sourceTree = "<group>"; };
 		52A0E6DD00CDFE3EC4FE55DC /* DepthColorMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthColorMap.swift; sourceTree = "<group>"; };
 		54CA677389247F7EF77E36E2 /* HazardTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HazardTracker.swift; sourceTree = "<group>"; };
 		56BC534E4C5F6223EA7F5880 /* WalkableOverlayRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkableOverlayRenderer.swift; sourceTree = "<group>"; };
@@ -303,6 +305,7 @@
 			isa = PBXGroup;
 			children = (
 				56F53D4A6E8BF520177B884B /* DepthSamplerTests.swift */,
+				502D84C32F9DBA619169FB7E /* FeedbackOcclusionTests.swift */,
 				39BD195DC9D239AC6D26B78A /* FeedbackPolicyEngineTests.swift */,
 				C2C13B6B7EEBAE3B48CAD716 /* HazardTrackingTests.swift */,
 				3FA04A520846E3C640DEE362 /* IndoorRoutePlannerTests.swift */,
@@ -556,6 +559,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FE970B7BC203A0677FD984EF /* DepthSamplerTests.swift in Sources */,
+				FC7FA44ACF609DC57A53B3E3 /* FeedbackOcclusionTests.swift in Sources */,
 				B3AB202D278B5C1EA418A141 /* FeedbackPolicyEngineTests.swift in Sources */,
 				E1A49FBFD70315422A408889 /* HazardTrackingTests.swift in Sources */,
 				316754742F734B8B83293F49 /* IndoorRoutePlannerTests.swift in Sources */,

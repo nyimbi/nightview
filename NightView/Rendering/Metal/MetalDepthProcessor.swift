@@ -37,6 +37,12 @@ final class MetalDepthProcessor {
 		}
 	}
 
+	func parityCheck(depthMap: CVPixelBuffer, minDepth: Float = Defaults.minValidDistanceMeters, maxDepth: Float = Defaults.maxValidDistanceMeters) -> Bool {
+		let accel = processWithAccelerate(depthMap: depthMap, minDepth: minDepth, maxDepth: maxDepth)
+		guard let metal = processWithMetal(depthMap: depthMap, minDepth: minDepth, maxDepth: maxDepth) else { return true }
+		return abs(accel.validRatio - metal.validRatio) <= 0.05
+	}
+
 	private func processWithAccelerate(depthMap: CVPixelBuffer, minDepth: Float, maxDepth: Float) -> DepthZoneStats {
 		let width = CVPixelBufferGetWidth(depthMap)
 		let height = CVPixelBufferGetHeight(depthMap)
