@@ -17,15 +17,19 @@ final class SceneAnalyzer {
 		frameIndex += 1
 
 		var hazards: [PredictedHazard] = []
-		if let rgbPixelBuffer, frameIndex % 3 == 0 {
-			let detections = fusion.fuse(detections: detector.detect(pixelBuffer: rgbPixelBuffer), depthMap: snapshot.depthMap)
-			let tracked = hazardTracker.update(detections: detections, timestamp: snapshot.timestamp)
-			hazards = tracked.map { motionPredictor.predict(track: $0) }
-			_ = segmentation.personMask(pixelBuffer: rgbPixelBuffer) // person mask computed for fusion path; overlay integration is UI-layer.
+		var meanLuma: Float = 0
+		if let rgbPixelBuffer {
+			meanLuma = LuminanceAnalyzer.meanLuma(from: rgbPixelBuffer)
+			if frameIndex % 3 == 0 {
+				let detections = fusion.fuse(detections: detector.detect(pixelBuffer: rgbPixelBuffer), depthMap: snapshot.depthMap)
+				let tracked = hazardTracker.update(detections: detections, timestamp: snapshot.timestamp)
+				hazards = tracked.map { motionPredictor.predict(track: $0) }
+				_ = segmentation.personMask(pixelBuffer: rgbPixelBuffer) // person mask computed for fusion path; overlay integration is UI-layer.
+			}
 		}
 
 		let hazardLabels = hazards.prefix(2).map { "\($0.label.capitalized) \(String(format: "%.1f", $0.predictedDistanceMeters))m" }
-		let lidarDegraded = (obstacle.warning == .lowConfidence && obstacle.walkableConfidence < 0.2)
+		let lidarDegraded = (obstacle.warning == .lowConfidence && obstacle.walkableConfidence < 0.2) || (meanLuma > 0.85 && obstacle.walkableConfidence < 0.35)
 		let model = SceneModel(
 			timestamp: obstacle.timestamp,
 			overallNearestMeters: obstacle.overallNearestMeters,

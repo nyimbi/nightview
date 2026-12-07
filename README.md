@@ -1,11 +1,38 @@
 # NightView
 
-NightView is an iOS Swift/SwiftUI prototype that uses iPhone LiDAR (ARKit scene depth) to help people understand nearby environments without a visible flashlight.
+NightView turns an iPhone Pro's LiDAR into a quiet, flashlight-free way to sense nearby space.
 
-It is designed around two primary needs:
+Point the phone ahead and NightView reads depth instead of visible light. It can speak distances, pulse haptics when something is close, suggest a walkable direction in darkness, or show a live depth heatmap for sighted users moving through a dark room.
 
-1. **Blind and low-vision awareness (home/indoor):** convert LiDAR depth into non-visual cues (speech, haptics, optional tones) for obstacles, walkable space, and direction.
-2. **Sighted low-light awareness:** render depth as a visual heatmap/overlay so sighted users can understand room geometry in darkness without using a flashlight.
+## Why this exists
+
+A dark room is a different problem depending on who you are.
+
+- **For blind and low-vision people**, the useful question is not "what does the camera see?" but "what is around me right now?" NightView aims to answer that with short, confidence-gated cues: *center clear*, *obstacle left, 0.9 meters*, *veer right*, *camera may be covered*.
+- **For sighted people**, the need is simpler but common: you want to cross a bedroom, check on a child, find a doorway, or move through a hallway without blasting a flashlight and waking everyone up.
+- **For both**, LiDAR is interesting because it measures geometry with invisible infrared light. In total darkness, a normal camera fails; depth can still describe walls, furniture, openings, and nearby obstacles.
+
+NightView is a prototype for that idea: a small iPhone app that makes spatial awareness available when light is low, absent, or inaccessible.
+
+## What you can do with it
+
+- **Scan a dark room without a flashlight.** Hold the phone forward and get a live depth view of the space in front of you.
+- **Hear what's nearby.** Use Awareness mode for spoken distance summaries like left/center/right obstacle cues and path direction.
+- **Feel proximity.** Haptics intensify as obstacles get closer, so you can keep audio quiet when needed.
+- **Find a walkable direction.** In total darkness, NightView estimates floor/walkable space and suggests a direction when confidence is high enough.
+- **Measure distance to what's ahead.** Use the center crosshair/distance readout to understand how far a wall, chair, or doorway is.
+- **Save a place map and relocalize.** Capture a room map (ARWorldMap) and later scan to estimate where you are in that saved place.
+- **Plan outdoor guidance (extension).** Combine route cues with on-device perception hooks for lighted-street situational awareness.
+
+## Motivations
+
+- **Night navigation at home:** move through familiar spaces after lights-out without disturbing others.
+- **Accessibility-first sensing:** give blind/low-vision users a fast "what's near me" layer that complements cane/dog/O&M skills.
+- **Caregiving moments:** check a room quietly at night without turning on lights.
+- **Low-light confidence:** understand the shape of an unfamiliar dark room before stepping in.
+- **Spatial computing for good:** use LiDAR for practical human assistance, not just demos.
+
+NightView is built as an on-device, privacy-minded prototype: depth is processed locally, and no raw camera/depth/GPS frames/maps are stored by default.
 
 The project also includes planned/implemented extensions from the spec: total-darkness walkable-path guidance, saved place maps with relocalization, and outdoor lighted-street guidance (GPS/map + camera/LiDAR perception).
 
@@ -146,4 +173,4 @@ If Xcode reports `Developer Mode disabled`, enable it on the iPhone: Settings ->
 
 ## License
 
-No license file is included yet. Add one before public distribution.
+GPL-3.0. See `LICENSE`.
