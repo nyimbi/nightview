@@ -103,7 +103,9 @@ final class ObstacleAnalyzer {
 			isReliable: isReliable,
 			warning: warning,
 			predictedHazards: [],
-			lidarDegraded: false
+			lidarDegraded: false,
+			verticalState: nil,
+			acousticHazard: nil
 		)
 	}
 
@@ -123,6 +125,6 @@ final class ObstacleAnalyzer {
 	}
 
 	private static func invalid(timestamp: TimeInterval) -> SceneModel {
-		SceneModel(timestamp: timestamp, overallNearestMeters: nil, centerNearestMeters: nil, zones: ZoneID.allCases.map { ZoneDistance(zone: $0, nearestMeters: nil, confidence: 0, traversability: .unknown) }, suggestedDirection: nil, walkableConfidence: 0, isReliable: false, warning: .invalidDepth, predictedHazards: [], lidarDegraded: false)
+		SceneModel(timestamp: timestamp, overallNearestMeters: nil, centerNearestMeters: nil, zones: ZoneID.allCases.map { ZoneDistance(zone: $0, nearestMeters: nil, confidence: 0, traversability: .unknown) }, suggestedDirection: nil, walkableConfidence: 0, isReliable: false, warning: .invalidDepth, predictedHazards: [], lidarDegraded: false, verticalState: nil, acousticHazard: nil)
 	}
 }

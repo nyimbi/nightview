@@ -39,12 +39,39 @@ final class FeedbackPolicyEngine {
 			return events
 		}
 
+		if let acoustic = scene.acousticHazard, !acoustic.isEmpty {
+			let message = "Acoustic hazard: \(acoustic) behind or nearby."
+			if now - lastSpokenAt >= Defaults.speechCooldownSeconds || lastSpokenMessage != message {
+				lastSpokenAt = now
+				lastSpokenMessage = message
+				events.append(FeedbackEvent(priority: 85, message: message, isUrgent: false, haptic: .near))
+			}
+			return events
+		}
+
 		if let hazard = scene.predictedHazards.first {
 			let message = "\(hazard) approaching."
 			if now - lastSpokenAt >= Defaults.speechCooldownSeconds || lastSpokenMessage != message {
 				lastSpokenAt = now
 				lastSpokenMessage = message
 				events.append(FeedbackEvent(priority: 80, message: message, isUrgent: false, haptic: .near))
+			}
+			return events
+		}
+
+		if let vertical = scene.verticalState, ["stairsDown","possibleDropoff","stairsUp","elevator"].contains(vertical) {
+			let message: String
+			switch vertical {
+			case "possibleDropoff": message = "Possible drop off. Stop and check."
+			case "stairsDown": message = "Descending steps detected."
+			case "stairsUp": message = "Ascending steps detected."
+			case "elevator": message = "Elevator motion detected."
+			default: message = "Vertical change detected."
+			}
+			if now - lastSpokenAt >= Defaults.speechCooldownSeconds || lastSpokenMessage != message {
+				lastSpokenAt = now
+				lastSpokenMessage = message
+				events.append(FeedbackEvent(priority: 75, message: message, isUrgent: vertical == "possibleDropoff", haptic: vertical == "possibleDropoff" ? .urgent : .near))
 			}
 			return events
 		}

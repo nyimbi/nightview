@@ -47,4 +47,6 @@ struct SceneModel: Codable {
 	let warning: SceneWarning?
 	let predictedHazards: [String]
 	let lidarDegraded: Bool
+	let verticalState: String?
+	let acousticHazard: String?
 }

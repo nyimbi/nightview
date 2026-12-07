@@ -36,6 +36,15 @@ struct SettingsView: View {
 					}
 				}
 			}
+			Section("Extensions") {
+				Toggle("Acoustic hazard detection", isOn: $settings.acousticsEnabled)
+				Toggle("Barometer/vertical motion", isOn: $settings.barometerEnabled)
+				Toggle("Watch/headphone motion", isOn: $settings.watchEnabled)
+				Toggle("TrueDepth near-field", isOn: $settings.trueDepthEnabled)
+				Toggle("NFC/UWB/BLE anchors", isOn: $settings.anchorsEnabled)
+				Text("Extensions are experimental and hardware-dependent. They fail safe when unavailable.")
+					.font(.footnote)
+			}
 			Section("Safety") {
 				Text("NightView is advisory only. It may miss hazards including stairs, drop-offs, glass, mirrors, thin objects, curbs, and vehicles. Do not use it as a replacement for a white cane, guide dog, orientation and mobility training, or your own judgment.")
 					.font(.footnote)

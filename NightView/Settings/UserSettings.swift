@@ -64,6 +64,21 @@ final class UserSettings {
 	var outdoorHazardSensitivity: String {
 		didSet { defaults.set(outdoorHazardSensitivity, forKey: "outdoorHazardSensitivity") }
 	}
+	var acousticsEnabled: Bool {
+		didSet { defaults.set(acousticsEnabled, forKey: "acousticsEnabled") }
+	}
+	var barometerEnabled: Bool {
+		didSet { defaults.set(barometerEnabled, forKey: "barometerEnabled") }
+	}
+	var watchEnabled: Bool {
+		didSet { defaults.set(watchEnabled, forKey: "watchEnabled") }
+	}
+	var trueDepthEnabled: Bool {
+		didSet { defaults.set(trueDepthEnabled, forKey: "trueDepthEnabled") }
+	}
+	var anchorsEnabled: Bool {
+		didSet { defaults.set(anchorsEnabled, forKey: "anchorsEnabled") }
+	}
 
 	init(defaults: UserDefaults = .standard) {
 		self.defaults = defaults
@@ -81,5 +96,10 @@ final class UserSettings {
 		self.computeBackend = ComputeBackend(rawValue: defaults.string(forKey: "computeBackend") ?? "metal") ?? .metal
 		self.outdoorRouteCuesEnabled = defaults.object(forKey: "outdoorRouteCuesEnabled") as? Bool ?? true
 		self.outdoorHazardSensitivity = defaults.string(forKey: "outdoorHazardSensitivity") ?? "medium"
+		self.acousticsEnabled = defaults.object(forKey: "acousticsEnabled") as? Bool ?? true
+		self.barometerEnabled = defaults.object(forKey: "barometerEnabled") as? Bool ?? true
+		self.watchEnabled = defaults.object(forKey: "watchEnabled") as? Bool ?? false
+		self.trueDepthEnabled = defaults.object(forKey: "trueDepthEnabled") as? Bool ?? false
+		self.anchorsEnabled = defaults.object(forKey: "anchorsEnabled") as? Bool ?? false
 	}
 }

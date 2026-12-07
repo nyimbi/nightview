@@ -49,6 +49,7 @@ struct AwarenessModeView: View {
 	private func toggleScan() {
 		if appState.isScanning {
 			appState.captureManager.pause()
+			appState.stopExtensions()
 			appState.isScanning = false
 			appState.statusMessage = "Paused"
 			appState.speechService.speak("Scanning paused")
@@ -76,6 +77,7 @@ struct AwarenessModeView: View {
 			}
 			appState.captureManager.start()
 			appState.hapticService.start()
+			appState.startExtensions()
 			appState.speechService.speak("Scanning started. Point phone ahead.")
 		}
 	}

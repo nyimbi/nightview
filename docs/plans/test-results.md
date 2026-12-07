@@ -51,3 +51,29 @@ Remaining blocker (environment/user action): on-device LiDAR runtime validation 
 - Manual LiDAR-device matrix remains pending because no LiDAR iPhone Pro is available in this environment.
 - Paired physical device: `Nyimbi’s iPhone` (iPhone XS Max, iPhone11,6, no LiDAR). Install attempt failed: `Developer Mode disabled`.
 - To complete on-device validation: provide/enable a LiDAR iPhone Pro with Developer Mode on, then run install + manual matrix (dark walkability, occlusion, drop-off uncertainty, relocalization, outdoor route/perception, PHASE audio).
+
+## Extension (docs/2.md) verification (2026-12-07)
+
+### Added
+- `docs/extension-sensors-spec.md` (spec + critique/pushback)
+- `docs/plans/2026-12-07-extension-sensors-plan.md`
+- Fusion: `SensorEvidence`, `SensorFusionBus` (timestamped history + age/confidence filtering)
+- Audio: `AudioCaptureService` (AVAudioSession `.playAndRecord`), `AcousticEventDetector` (SoundAnalysis mapping)
+- Motion: `BarometerService` (CMAltimeter), `VerticalMotionEstimator` (sustained delta + hysteresis)
+- Wearables: `WatchConnectivityService`/`WatchHapticsService`, `HeadphoneMotionService`
+- Near-field/anchors scaffolds: `TrueDepthCaptureService`, `NFCLocalizationService`, `UWBRangingService`, `BLEBeaconService`
+- Settings toggles and AppState wiring; FeedbackPolicyEngine handles acoustic/vertical evidence.
+
+### Tests
+- Added: `SensorFusionBusTests`, `VerticalMotionEstimatorTests`, `AcousticEventDetectorTests`
+- `xcodebuild ... build CODE_SIGNING_ALLOWED=NO` => **BUILD SUCCEEDED**
+- `xcodebuild ... test ...` => **TEST SUCCEEDED** (17 tests, 0 failures)
+
+### Critique pushback (applied pragmatically)
+- Applied: audio session category/route-safe setup, temporal age filtering in fusion bus, sustained-delta/hysteresis vertical classifier, elevated acoustic hazard priority above route/drop-off but below immediate collision, feature-detected anchor/wearable scaffolds.
+- Deferred (needs hardware/large scope): full EKF/pose-graph fusion, custom CoreML urban-hazard audio model training, device-specific TrueDepth extrinsics calibration, production watchOS companion app, Wi-Fi RTT/magnetic-fingerprint production pipelines. These are documented as experimental/blocked.
+
+### Hardware blockers
+- No LiDAR iPhone Pro available for on-device LiDAR/ARKit/TrueDepth/PHASE validation.
+- Paired `Nyimbi’s iPhone` (XS Max, no LiDAR) install blocked: Developer Mode disabled.
+- Watch/UWB/NFC/BLE anchor validation requires corresponding hardware/entitlements.
